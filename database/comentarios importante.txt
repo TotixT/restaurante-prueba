@@ -1,0 +1,23 @@
+ng new frontend --routing=true --style=css --skip-git=true
+
+ng generate service services/producto
+ng generate service services/pedido
+ng generate component components/productos
+ng generate component components/nuevo-pedido
+ng generate component components/pedidos
+
+package.json -> npm install zone.js
+
+angular.json -> después del tsConfig, colocar un "polyfills": [ "zone.js" ],  y luego sigue el assets
+
+en index.html colocar la ruta de bootstrap
+
+creo la carpeta models y coloco New -> Typescript File -> models.ts
+
+En app.ts importar RouterLink, RouterLinkActive y colocarlas en imports
+
+En app.routes.ts colocar las rutas de los componentes que vaya a crear
+
+En app.config.ts colocar en imports provideZoneChangeDetection y en providers lo sucesivo y el import de provideHttpClient
+
+En services solo agregar lo que esta en pedido.ts y producto.ts
