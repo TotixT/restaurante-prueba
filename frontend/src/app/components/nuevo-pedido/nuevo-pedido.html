@@ -1,0 +1,86 @@
+<div class="row">
+  <div class="col-md-5">
+    <div class="card shadow-sm mb-4">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">Información del Pedido</h5>
+      </div>
+      <div class="card-body">
+        <div class="mb-3">
+          <label>Cliente</label>
+          <select class="form-select" [(ngModel)]="clienteId" [disabled]="carrito.length > 0">
+            <option *ngFor="let c of clientes" [ngValue]="c.id">
+              {{c.nombre}}
+            </option>
+          </select>
+          <small class="text-muted" *ngIf="carrito.length > 0">
+            * El cliente se bloquea al iniciar el pedido.
+          </small>
+        </div>
+
+        <div class="mb-3">
+          <label>Producto</label>
+          <select class="form-select" [(ngModel)]="productoSeleccionadoId">
+            <option [ngValue]="null">Seleccione un producto...</option>
+            <option *ngFor="let p of productosActivos" [ngValue]="p.id">
+              {{p.nombre}} - ${{p.precio}} (Stock: {{p.stock}})
+            </option>
+          </select>
+        </div>
+        
+        <div class="mb-3">
+          <label>Cantidad</label>
+          <input type="number" class="form-control" [(ngModel)]="cantidadSeleccionada" min="1">
+        </div>
+
+        <button class="btn btn-outline-primary w-100" (click)="agregarAlCarrito()">
+          Añadir a la orden
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-7">
+    <div class="card shadow-sm">
+      <div class="card-header bg-dark text-white">
+        <h5 class="mb-0">Resumen del Pedido</h5>
+      </div>
+      <div class="card-body p-0">
+        <table class="table mb-0">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Cant.</th>
+              <th>Precio Unit.</th>
+              <th>Subtotal</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of carrito; let i = index">
+              <td>{{item.producto.nombre}}</td>
+              <td>{{item.cantidad}}</td>
+              <td>${{item.producto.precio}}</td>
+              <td>${{item.producto.precio * item.cantidad}}</td>
+              <td>
+                <button class="btn btn-sm btn-danger" (click)="eliminarDelCarrito(i)">X</button>
+              </td>
+            </tr>
+            <tr *ngIf="carrito.length === 0">
+              <td colspan="5" class="text-center text-muted py-4">No hay productos en la orden</td>
+            </tr>
+          </tbody>
+          <tfoot *ngIf="carrito.length > 0">
+            <tr class="table-light fw-bold">
+              <td colspan="3" class="text-end">Total a Pagar:</td>
+              <td>${{getTotalCalculado()}}</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <div class="card-footer" *ngIf="carrito.length > 0">
+        <button class="btn btn-success w-100 fw-bold" (click)="confirmarPedido()">Confirmar y Registrar Pedido</button>
+      </div>
+    </div>
+  </div>
+</div>

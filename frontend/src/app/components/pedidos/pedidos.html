@@ -1,0 +1,87 @@
+<div class="card shadow-sm">
+  <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+    <h5 class="mb-0">Historial de Pedidos</h5>
+    <button class="btn btn-sm btn-outline-light" (click)="cargarPedidos()">Actualizar</button>
+  </div>
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0">
+      <thead>
+        <tr>
+          <th>ID Pedido</th>
+          <th>Cliente</th>
+          <th>Fecha</th>
+          <th>Total</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngFor="let p of pedidos">
+          <tr [ngClass]="{'table-success': p.estado === 'ENTREGADO', 'table-danger': p.estado === 'CANCELADO'}">
+            <td class="fw-bold">
+              #{{p.id}}
+              <button class="btn btn-sm btn-link text-decoration-none py-0 px-1" (click)="toggleDetalles(p.id!)">
+                {{ pedidosExpandidos.has(p.id!) ? '▼ Ocultar' : '► Detalles' }}
+              </button>
+            </td>
+            <td>{{p.clienteNombre}}</td>
+            <td>{{p.createdAt | date:'medium'}}</td>
+            <td class="fw-bold">${{p.total}}</td>
+            <td>
+              <span class="badge" 
+                    [ngClass]="{
+                      'bg-secondary': p.estado === 'CREADO',
+                      'bg-warning text-dark': p.estado === 'EN_PREPARACION',
+                      'bg-success': p.estado === 'ENTREGADO',
+                      'bg-danger': p.estado === 'CANCELADO'
+                    }">
+                {{p.estado}}
+              </span>
+            </td>
+            <td>
+              <!-- Botones de estado (se ocultan si ya está ENTREGADO o CANCELADO) -->
+              <div class="btn-group btn-group-sm" *ngIf="p.estado !== 'ENTREGADO' && p.estado !== 'CANCELADO'">
+                <button class="btn btn-warning" *ngIf="p.estado === 'CREADO'" (click)="cambiarEstado(p, 'EN_PREPARACION')">Preparar</button>
+                <button class="btn btn-success" *ngIf="p.estado === 'EN_PREPARACION' || p.estado === 'CREADO'" (click)="cambiarEstado(p, 'ENTREGADO')">Entregar</button>
+                <button class="btn btn-danger" (click)="cambiarEstado(p, 'CANCELADO')">Cancelar</button>
+              </div>
+              <span class="text-muted small" *ngIf="p.estado === 'ENTREGADO'">Completado</span>
+              <span class="text-muted small" *ngIf="p.estado === 'CANCELADO'">Cancelado</span>
+            </td>
+          </tr>
+          
+          <!-- Fila de Detalles Desplegable -->
+          <tr *ngIf="pedidosExpandidos.has(p.id!)" class="table-light">
+            <td colspan="6" class="p-3">
+              <div class="border rounded p-2 bg-white">
+                <h6 class="text-muted mb-2"><small>Productos en este pedido:</small></h6>
+                <table class="table table-sm table-bordered mb-0">
+                  <thead class="table-secondary">
+                    <tr>
+                      <th>Producto</th>
+                      <th>Cantidad</th>
+                      <th>Precio Unit.</th>
+                      <th>Subtotal</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let detalle of p.detalles">
+                      <td>{{ detalle.productoNombre }}</td>
+                      <td>{{ detalle.cantidad }}</td>
+                      <td>${{ detalle.precioUnitario }}</td>
+                      <td class="fw-bold">${{ detalle.subtotal }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </td>
+          </tr>
+        </ng-container>
+
+        <tr *ngIf="pedidos.length === 0">
+          <td colspan="6" class="text-center py-4 text-muted">No hay pedidos registrados</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

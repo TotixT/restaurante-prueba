@@ -1,0 +1,64 @@
+<div class="row">
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">Registrar Producto</h5>
+      </div>
+      <div class="card-body">
+        <div class="mb-3">
+          <label>Nombre</label>
+          <input type="text" class="form-control" [(ngModel)]="nuevoProducto.nombre">
+        </div>
+        <div class="mb-3">
+          <label>Precio ($)</label>
+          <input type="number" class="form-control" [(ngModel)]="nuevoProducto.precio">
+        </div>
+        <div class="mb-3">
+          <label>Stock</label>
+          <input type="number" class="form-control" [(ngModel)]="nuevoProducto.stock">
+        </div>
+        <button class="btn btn-primary w-100" (click)="guardarProducto()">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-header bg-dark text-white">
+        <h5 class="mb-0">Inventario</h5>
+      </div>
+      <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Precio</th>
+              <th>Stock</th>
+              <th>Estado</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of productos" [class.table-secondary]="!p.activo">
+              <td>{{p.id}}</td>
+              <td>{{p.nombre}}</td>
+              <td>${{p.precio}}</td>
+              <td>{{p.stock}}</td>
+              <td>
+                <span class="badge" [ngClass]="p.activo ? 'bg-success' : 'bg-danger'">
+                  {{p.activo ? 'Activo' : 'Inactivo'}}
+                </span>
+              </td>
+              <td>
+                <button class="btn btn-sm" [ngClass]="p.activo ? 'btn-outline-danger' : 'btn-outline-success'" (click)="cambiarEstado(p)">
+                  {{p.activo ? 'Desactivar' : 'Activar'}}
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
